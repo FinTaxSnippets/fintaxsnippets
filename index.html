@@ -759,6 +759,86 @@
       line-height: 1.5;
     }
 
+    /* TOOLKIT TABS */
+    .toolkit-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .toolkit-tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text2);
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .toolkit-tab-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .toolkit-tab-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+      box-shadow: 0 6px 16px rgba(11, 60, 93, 0.18);
+    }
+
+    .tool-tab-pane {
+      display: none;
+    }
+
+    .tool-tab-pane.active {
+      display: block;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .pill-ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+
+    [data-theme="dark"] .pill-ok {
+      color: #34d399;
+    }
+
+    .pill-warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .pill-warn {
+      color: #fbbf24;
+    }
+
+    .pill-info {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
     /* FAQ */
     .faq-item {
       border-bottom: 1px solid var(--border);
@@ -1472,7 +1552,7 @@
     <div class="nav-center">
       <a href="#about">About</a>
       <a href="#services-detail">Practice Areas</a>
-      <a href="#tools">FY 2026-27 Calculator</a>
+      <a href="#tools">Tax Calculators</a>
       <a href="#faq">FAQ</a>
       <a href="#blog">Insights</a>
       <a href="#privacy-policy">Privacy</a>
@@ -1789,19 +1869,36 @@
 
   <section id="tools" class="sec" style="background: var(--bg2);">
     <div class="sec-inner">
-      <div class="sec-badge">Tax Estimator</div>
-      <h2>Old vs New Tax Regime Comparator (FY 2026-27)</h2>
-      <p class="lead">Compare estimated tax liability between the Default New Tax Regime and the Old Tax Regime for Financial Year 2026-27, including Section 87A rebate, marginal relief, and surcharge.</p>
+      <div class="sec-badge">Interactive Tax Toolkit</div>
+      <h2>FY 2026-27 Tax Calculators</h2>
+      <p class="lead">Use these self-service calculators for Financial Year 2026-27 (Income-tax Act, 2025) to compare tax regimes, plan advance tax installments, evaluate HRA exemption, and estimate capital gains tax on shares and mutual funds.</p>
 
       <div class="fy-bar">
-        <span class="fy-label">Financial Year:</span>
+        <span class="fy-label">Applicable Year:</span>
         <div style="display:flex;gap:8px;">
           <button type="button" class="regime-btn active" style="font-weight: 600;">FY 2026-27</button>
         </div>
-        <span class="fy-note">Tax Year 2026-27 · Income-tax Act, 2025</span>
+        <span class="fy-note">Tax Year 2026-27 · Income-tax Act, 2025 · Browser-Only Computation</span>
       </div>
 
-      <div class="tool-panel">
+      <!-- 4 CALCULATOR TABS -->
+      <div class="toolkit-tabs" role="tablist" aria-label="Tax Calculators">
+        <button type="button" class="toolkit-tab-btn active" data-tab="tab-regime" onclick="switchToolTab('tab-regime', this)">
+          ⚖️ 1. Old vs New Regime
+        </button>
+        <button type="button" class="toolkit-tab-btn" data-tab="tab-advance" onclick="switchToolTab('tab-advance', this)">
+          📅 2. Advance Tax &amp; Interest
+        </button>
+        <button type="button" class="toolkit-tab-btn" data-tab="tab-hra" onclick="switchToolTab('tab-hra', this)">
+          🏠 3. HRA Exemption
+        </button>
+        <button type="button" class="toolkit-tab-btn" data-tab="tab-cg" onclick="switchToolTab('tab-cg', this)">
+          📈 4. Capital Gains (Equity / MF)
+        </button>
+      </div>
+
+      <!-- TAB 1: OLD VS NEW REGIME COMPARATOR -->
+      <div id="tab-regime" class="tool-panel tool-tab-pane active">
         <div class="tool-grid">
           <div class="tool-field">
             <label for="calc-category">Taxpayer Age Category</label>
@@ -1866,7 +1963,7 @@
           </div>
         </div>
 
-        <div class="breakdown-box" style="margin-top: 1.5rem; padding: 0;">
+        <div class="breakdown-box table-scroll" style="margin-top: 1.5rem;">
           <table style="width: 100%; border-collapse: collapse; text-align: left;">
             <thead>
               <tr style="background: var(--bg3); color: var(--text);">
@@ -1919,7 +2016,264 @@
             </tbody>
           </table>
         </div>
-        <p class="calc-disclaimer">*Note: Assumes normal slab-rate income for resident/non-resident individuals for FY 2026-27. Special-rate incomes (such as STCG u/s 111A, LTCG u/s 112/112A, or virtual digital assets) are taxed at applicable special rates.</p>
+        <p class="calc-disclaimer">*Assumes normal slab-rate income for individuals in FY 2026-27. For short-term or long-term capital gains on equity/mutual funds, use Tab 4.</p>
+      </div>
+
+      <!-- TAB 2: ADVANCE TAX & INTEREST CALCULATOR -->
+      <div id="tab-advance" class="tool-panel tool-tab-pane">
+        <div class="tool-grid">
+          <div class="tool-field">
+            <label for="adv-total-tax">Estimated Annual Income Tax Liability (incl. Cess) (₹)</label>
+            <input type="number" id="adv-total-tax" value="120000" min="0" step="5000" oninput="runAdvanceTaxCalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="adv-tds">Expected Annual TDS / TCS Credits (₹)</label>
+            <input type="number" id="adv-tds" value="20000" min="0" step="5000" oninput="runAdvanceTaxCalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="adv-scheme">Taxpayer Filing Category</label>
+            <select id="adv-scheme" onchange="runAdvanceTaxCalc()">
+              <option value="regular">Regular Taxpayer (4 Installments: Jun / Sep / Dec / Mar)</option>
+              <option value="presumptive">Presumptive Taxation u/s 58 (44AD / 44ADA — 100% by Mar 15)</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="adv-senior">Resident Senior Citizen (Age 60+ with No Business Income)?</label>
+            <select id="adv-senior" onchange="runAdvanceTaxCalc()">
+              <option value="no">No (Advance Tax Rules Apply)</option>
+              <option value="yes">Yes (Exempt from Advance Tax)</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="adv-paid-q1">Advance Tax Paid up to June 15, 2026 (₹)</label>
+            <input type="number" id="adv-paid-q1" value="15000" min="0" step="1000" oninput="runAdvanceTaxCalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="adv-paid-q2">Additional Tax Paid Jun 16 – Sep 15, 2026 (₹)</label>
+            <input type="number" id="adv-paid-q2" value="30000" min="0" step="1000" oninput="runAdvanceTaxCalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="adv-paid-q3">Additional Tax Paid Sep 16 – Dec 15, 2026 (₹)</label>
+            <input type="number" id="adv-paid-q3" value="0" min="0" step="1000" oninput="runAdvanceTaxCalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="adv-paid-q4">Additional Tax Paid Dec 16, 2026 – Mar 15, 2027 (₹)</label>
+            <input type="number" id="adv-paid-q4" value="0" min="0" step="1000" oninput="runAdvanceTaxCalc()" />
+          </div>
+        </div>
+
+        <div id="adv-verdict" style="background: var(--green-bg); border-left: 4px solid var(--green); padding: 15px; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 500; font-size: 14.5px; color: var(--text);">
+          Calculating advance tax schedule...
+        </div>
+
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="result-label">Net Advance Tax Payable (Tax − TDS/TCS)</div>
+            <div class="result-val" id="adv-net-liability">₹0</div>
+            <div class="result-sub" id="adv-threshold-note">Mandatory if net liability is ₹10,000 or more</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Balance Due by March 15 + Est. Deferment Interest</div>
+            <div class="result-val" id="adv-balance-due">₹0</div>
+            <div class="result-sub" id="adv-interest-note">Est. Interest for installment deferment: ₹0</div>
+          </div>
+        </div>
+
+        <div class="breakdown-box table-scroll">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="background: var(--bg3); color: var(--text);">
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Installment Due Date</th>
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Required Cumulative %</th>
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Cumulative Target</th>
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Cumulative Paid</th>
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Shortfall / Status</th>
+              </tr>
+            </thead>
+            <tbody id="adv-schedule-body" style="color: var(--text2); font-size: 13.5px;"></tbody>
+          </table>
+        </div>
+        <p class="calc-disclaimer">*Under the Income-tax Act, 2025, deferment interest is computed at 1% per month for 3 months on Q1–Q3 shortfalls (with safe-harbor relief if paid ≥ 12% in Q1 and ≥ 36% in Q2) and 1% for 1 month on Q4 shortfall. Capital gains or dividend spikes arising later in the year qualify for installment relaxation if paid in remaining installments.</p>
+      </div>
+
+      <!-- TAB 3: HRA EXEMPTION CALCULATOR -->
+      <div id="tab-hra" class="tool-panel tool-tab-pane">
+        <div class="tool-grid">
+          <div class="tool-field">
+            <label for="hra-basic">Annual Basic Salary (₹)</label>
+            <input type="number" id="hra-basic" value="600000" min="0" step="10000" oninput="runHRACalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="hra-da">Annual Dearness Allowance — DA (forming part of retirement benefits) (₹)</label>
+            <input type="number" id="hra-da" value="0" min="0" step="5000" oninput="runHRACalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="hra-received">Annual HRA Received from Employer (₹)</label>
+            <input type="number" id="hra-received" value="240000" min="0" step="5000" oninput="runHRACalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="hra-rent">Annual Rent Paid (₹)</label>
+            <input type="number" id="hra-rent" value="216000" min="0" step="5000" oninput="runHRACalc()" />
+          </div>
+          <div class="tool-field" style="grid-column: 1 / -1;">
+            <label for="hra-city">City of Rented Residence</label>
+            <select id="hra-city" onchange="runHRACalc()">
+              <option value="metro">Metro City (Delhi, Mumbai, Kolkata, or Chennai — 50% of Basic + DA)</option>
+              <option value="nonmetro">Non-Metro City (All other cities — 40% of Basic + DA)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="hra-verdict" style="background: var(--green-bg); border-left: 4px solid var(--green); padding: 15px; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 500; font-size: 14.5px; color: var(--text);">
+          Calculating HRA exemption...
+        </div>
+
+        <div class="result-cards">
+          <div class="result-card winner">
+            <div class="result-label">Exempt HRA (Eligible Deduction under Old Regime)</div>
+            <div class="result-val" id="hra-exempt-val">₹0</div>
+            <div class="result-sub" id="hra-pan-note">Landlord PAN status</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Taxable HRA Portion</div>
+            <div class="result-val" id="hra-taxable-val">₹0</div>
+            <div class="result-sub">Added to taxable salary under Old Regime</div>
+          </div>
+        </div>
+
+        <div class="breakdown-box table-scroll">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="background: var(--bg3); color: var(--text);">
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Statutory HRA Condition (Least of the 3 Applies)</th>
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Computed Amount</th>
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Status</th>
+              </tr>
+            </thead>
+            <tbody style="color: var(--text2); font-size: 13.5px;">
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px;">1. Actual HRA Received</td>
+                <td id="hra-c1" style="padding: 12px;">₹0</td>
+                <td id="hra-c1-tag" style="padding: 12px;">—</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px;">2. Rent Paid Minus 10% of (Basic + DA)</td>
+                <td id="hra-c2" style="padding: 12px;">₹0</td>
+                <td id="hra-c2-tag" style="padding: 12px;">—</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px;" id="hra-c3-label">3. 50% of (Basic + DA) [Metro]</td>
+                <td id="hra-c3" style="padding: 12px;">₹0</td>
+                <td id="hra-c3-tag" style="padding: 12px;">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="calc-disclaimer">*Note: HRA exemption is available only if you opt for the Old Tax Regime. Under the Default New Tax Regime, the full HRA received is taxable. If annual rent exceeds ₹1,00,000, quoting the landlord's PAN is required; if monthly rent exceeds ₹50,000, 2% TDS compliance also applies.</p>
+      </div>
+
+      <!-- TAB 4: CAPITAL GAINS TAX CALCULATOR (SHARES & MUTUAL FUNDS) -->
+      <div id="tab-cg" class="tool-panel tool-tab-pane">
+        <div class="tool-grid">
+          <div class="tool-field">
+            <label for="cg-asset">Asset Category</label>
+            <select id="cg-asset" onchange="runCapitalGainsCalc()">
+              <option value="equity">Listed Equity Shares / Equity Mutual Funds (STT Paid)</option>
+              <option value="debtmf">Debt Mutual Funds (Acquired on or after Apr 1, 2023)</option>
+              <option value="other">Other Capital Assets (Unlisted Shares / Gold / Property)</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="cg-holding">Holding Period</label>
+            <select id="cg-holding" onchange="runCapitalGainsCalc()">
+              <option value="ltcg">Long-Term (More than 12 months for Listed Equity / 24 months for Others)</option>
+              <option value="stcg">Short-Term (12 months or less for Listed Equity / 24 months or less for Others)</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="cg-sale">Total Sale Consideration (₹)</label>
+            <input type="number" id="cg-sale" value="650000" min="0" step="5000" oninput="runCapitalGainsCalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="cg-cost">Cost of Acquisition (₹)</label>
+            <input type="number" id="cg-cost" value="400000" min="0" step="5000" oninput="runCapitalGainsCalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="cg-expenses">Transfer Expenses — Brokerage, STT, Stamp Duty (₹)</label>
+            <input type="number" id="cg-expenses" value="2500" min="0" step="500" oninput="runCapitalGainsCalc()" />
+          </div>
+          <div class="tool-field">
+            <label for="cg-slab">Applicable Slab Rate (Only for Debt MF / Short-Term Other Assets)</label>
+            <select id="cg-slab" onchange="runCapitalGainsCalc()">
+              <option value="0.30">30% Slab</option>
+              <option value="0.25">25% Slab</option>
+              <option value="0.20">20% Slab</option>
+              <option value="0.15">15% Slab</option>
+              <option value="0.10">10% Slab</option>
+              <option value="0.05">5% Slab</option>
+              <option value="0">0% (Within Basic Exemption)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="cg-verdict" style="background: var(--green-bg); border-left: 4px solid var(--green); padding: 15px; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 500; font-size: 14.5px; color: var(--text);">
+          Calculating capital gains tax...
+        </div>
+
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="result-label">Net Capital Gain / (Loss)</div>
+            <div class="result-val" id="cg-net-gain">₹0</div>
+            <div class="result-sub" id="cg-tax-rate-label">Applicable Rate: 12.5%</div>
+          </div>
+          <div class="result-card winner">
+            <div class="result-label">Estimated Capital Gains Tax (incl. 4% Cess)</div>
+            <div class="result-val" id="cg-total-tax">₹0</div>
+            <div class="result-sub" id="cg-itr-note">Requires ITR-2 (or ITR-3 if business income exists)</div>
+          </div>
+        </div>
+
+        <div class="breakdown-box table-scroll">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="background: var(--bg3); color: var(--text);">
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Capital Gains Computation Step</th>
+                <th style="padding: 12px; font-size: 13px; font-weight: 600;">Amount / Details</th>
+              </tr>
+            </thead>
+            <tbody style="color: var(--text2); font-size: 13.5px;">
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px;">Full Value of Consideration (Sale Value)</td>
+                <td id="cg-row-sale" style="padding: 12px;">₹0</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px;">Less: Cost of Acquisition &amp; Transfer Expenses</td>
+                <td id="cg-row-cost" style="padding: 12px;">₹0</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border); background: var(--bg2); font-weight: 600; color: var(--text);">
+                <td style="padding: 12px;">Net Capital Gain / (Loss)</td>
+                <td id="cg-row-gain" style="padding: 12px;">₹0</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px;">Annual Exemption u/s 112A (Up to ₹1,25,000 on Listed Equity LTCG)</td>
+                <td id="cg-row-exempt" style="padding: 12px;">₹0</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px;">Taxable Capital Gain</td>
+                <td id="cg-row-taxable" style="padding: 12px;">₹0</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 12px;">Base Capital Gains Tax</td>
+                <td id="cg-row-basetax" style="padding: 12px;">₹0</td>
+              </tr>
+              <tr>
+                <td style="padding: 12px;">Health &amp; Education Cess (4%)</td>
+                <td id="cg-row-cess" style="padding: 12px;">₹0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="calc-disclaimer">*Note: Reflects post-Finance Act 2024 / Income-tax Act, 2025 capital gains rates (20% STCG u/s 111A, 12.5% LTCG above ₹1,25,000 u/s 112A, 12.5% LTCG without indexation for other long-term assets, and slab rate for specified debt mutual funds). Surcharge, if total income exceeds ₹50 lakh, is additional (capped at 15% on listed equity gains).</p>
       </div>
     </div>
   </section>
@@ -2181,7 +2535,7 @@
     <div class="footer-links">
       <a href="#about">About</a>
       <a href="#services-detail">Practice Areas</a>
-      <a href="#tools">FY 2026-27 Calculator</a>
+      <a href="#tools">Tax Calculators</a>
       <a href="#faq">FAQ</a>
       <a href="#blog">Insights</a>
       <a href="#privacy-policy">Privacy Policy</a>
@@ -2545,10 +2899,231 @@
     });
     window.addEventListener('load', updateCarousel);
 
-    // Initial lifecycle calculation load
+    // TOOLKIT TAB SWITCHER
+    function switchToolTab(tabId, btnEl) {
+      document.querySelectorAll('.tool-tab-pane').forEach(pane => pane.classList.remove('active'));
+      document.querySelectorAll('.toolkit-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    // TAB 2: ADVANCE TAX & INTEREST ESTIMATOR (FY 2026-27)
+    function runAdvanceTaxCalc() {
+      const totalTax = Math.max(0, parseFloat(document.getElementById('adv-total-tax').value) || 0);
+      const tds = Math.max(0, parseFloat(document.getElementById('adv-tds').value) || 0);
+      const scheme = document.getElementById('adv-scheme').value;
+      const isSeniorExempt = document.getElementById('adv-senior').value === 'yes';
+
+      const p1 = Math.max(0, parseFloat(document.getElementById('adv-paid-q1').value) || 0);
+      const p2 = Math.max(0, parseFloat(document.getElementById('adv-paid-q2').value) || 0);
+      const p3 = Math.max(0, parseFloat(document.getElementById('adv-paid-q3').value) || 0);
+      const p4 = Math.max(0, parseFloat(document.getElementById('adv-paid-q4').value) || 0);
+
+      const fmt = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+      const netAdvTax = Math.max(0, totalTax - tds);
+      const totalPaid = p1 + p2 + p3 + p4;
+      const tbody = document.getElementById('adv-schedule-body');
+      const verdict = document.getElementById('adv-verdict');
+
+      document.getElementById('adv-net-liability').innerText = fmt(netAdvTax);
+
+      if (isSeniorExempt || netAdvTax < 10000) {
+        const reason = isSeniorExempt
+          ? 'Resident senior citizens (60+) without business/profession income are exempt from paying advance tax.'
+          : 'Net tax liability after TDS/TCS is below ₹10,000, so advance tax installments are not mandatory.';
+        verdict.innerHTML = `✅ <strong>No Mandatory Advance Tax:</strong> ${reason}`;
+        document.getElementById('adv-threshold-note').innerText = isSeniorExempt ? 'Exempt (Senior Citizen)' : 'Below ₹10,000 threshold';
+        document.getElementById('adv-balance-due').innerText = fmt(Math.max(0, netAdvTax - totalPaid));
+        document.getElementById('adv-interest-note').innerText = 'Est. Installment Deferment Interest: ₹0';
+        tbody.innerHTML = `<tr><td colspan="5" style="padding:14px;text-align:center;color:var(--text3);">No quarterly advance tax installments required. Any remaining self-assessment tax can be paid before filing ITR.</td></tr>`;
+        return;
+      }
+
+      document.getElementById('adv-threshold-note').innerText = 'Net liability ≥ ₹10,000 (Advance tax applies)';
+
+      const installments = scheme === 'presumptive'
+        ? [
+            { label: 'On or before March 15, 2027 (Single Installment)', pct: 1.00, safePct: 1.00, cumPaid: totalPaid, months: 1 }
+          ]
+        : [
+            { label: '1st Installment — June 15, 2026', pct: 0.15, safePct: 0.12, cumPaid: p1, months: 3 },
+            { label: '2nd Installment — September 15, 2026', pct: 0.45, safePct: 0.36, cumPaid: p1 + p2, months: 3 },
+            { label: '3rd Installment — December 15, 2026', pct: 0.75, safePct: 0.75, cumPaid: p1 + p2 + p3, months: 3 },
+            { label: '4th Installment — March 15, 2027', pct: 1.00, safePct: 1.00, cumPaid: totalPaid, months: 1 }
+          ];
+
+      let totalInterest = 0;
+      let rowsHtml = '';
+
+      installments.forEach((inst, idx) => {
+        const targetAmt = netAdvTax * inst.pct;
+        const safeAmt = netAdvTax * inst.safePct;
+        const shortfall = Math.max(0, targetAmt - inst.cumPaid);
+        let statusHtml = '';
+
+        if (inst.cumPaid >= targetAmt) {
+          statusHtml = `<span class="pill-badge pill-ok">On Track</span>`;
+        } else if (inst.cumPaid >= safeAmt && inst.safePct < inst.pct) {
+          statusHtml = `<span class="pill-badge pill-info">Shortfall ${fmt(shortfall)} (Safe Harbor Met)</span>`;
+        } else {
+          // Interest calculated on floor(shortfall / 100) * 100 at 1% per month
+          const roundedShortfall = Math.floor(shortfall / 100) * 100;
+          const intAmt = roundedShortfall * 0.01 * inst.months;
+          totalInterest += intAmt;
+          statusHtml = `<span class="pill-badge pill-warn">Shortfall ${fmt(shortfall)} (Est. Int: ${fmt(intAmt)})</span>`;
+        }
+
+        rowsHtml += `
+          <tr style="${idx < installments.length - 1 ? 'border-bottom: 1px solid var(--border);' : ''}">
+            <td style="padding: 12px;">${inst.label}</td>
+            <td style="padding: 12px;">${Math.round(inst.pct * 100)}%</td>
+            <td style="padding: 12px;">${fmt(targetAmt)}</td>
+            <td style="padding: 12px;">${fmt(inst.cumPaid)}</td>
+            <td style="padding: 12px;">${statusHtml}</td>
+          </tr>`;
+      });
+
+      tbody.innerHTML = rowsHtml;
+
+      const balanceDue = Math.max(0, netAdvTax - totalPaid);
+      document.getElementById('adv-balance-due').innerText = fmt(balanceDue + totalInterest);
+      document.getElementById('adv-interest-note').innerText = `Balance Tax: ${fmt(balanceDue)} + Est. Deferment Interest: ${fmt(totalInterest)}`;
+
+      if (balanceDue === 0 && totalInterest === 0) {
+        verdict.innerHTML = `✅ <strong>Fully Paid on Schedule:</strong> Your advance tax installments cover 100% of your estimated net liability of <strong>${fmt(netAdvTax)}</strong>.`;
+      } else {
+        verdict.innerHTML = `📅 <strong>Remaining Advance Tax:</strong> Balance payable by March 15, 2027 is <strong>${fmt(balanceDue)}</strong>, with estimated installment deferment interest of <strong>${fmt(totalInterest)}</strong>.`;
+      }
+    }
+
+    // TAB 3: HRA EXEMPTION CALCULATOR
+    function runHRACalc() {
+      const basic = Math.max(0, parseFloat(document.getElementById('hra-basic').value) || 0);
+      const da = Math.max(0, parseFloat(document.getElementById('hra-da').value) || 0);
+      const hraRec = Math.max(0, parseFloat(document.getElementById('hra-received').value) || 0);
+      const rentPaid = Math.max(0, parseFloat(document.getElementById('hra-rent').value) || 0);
+      const isMetro = document.getElementById('hra-city').value === 'metro';
+
+      const fmt = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+      const salary = basic + da;
+
+      const c1 = hraRec;
+      const c2 = Math.max(0, rentPaid - 0.10 * salary);
+      const c3 = (isMetro ? 0.50 : 0.40) * salary;
+
+      const exemptHRA = Math.min(c1, c2, c3);
+      const taxableHRA = Math.max(0, hraRec - exemptHRA);
+
+      document.getElementById('hra-exempt-val').innerText = fmt(exemptHRA);
+      document.getElementById('hra-taxable-val').innerText = fmt(taxableHRA);
+
+      document.getElementById('hra-c1').innerText = fmt(c1);
+      document.getElementById('hra-c2').innerText = fmt(c2);
+      document.getElementById('hra-c3').innerText = fmt(c3);
+      document.getElementById('hra-c3-label').innerText = isMetro
+        ? '3. 50% of (Basic + DA) [Metro City]'
+        : '3. 40% of (Basic + DA) [Non-Metro City]';
+
+      const minVal = exemptHRA;
+      document.getElementById('hra-c1-tag').innerHTML = c1 === minVal ? `<span class="pill-badge pill-ok">Lowest (Applies)</span>` : '—';
+      document.getElementById('hra-c2-tag').innerHTML = c2 === minVal ? `<span class="pill-badge pill-ok">Lowest (Applies)</span>` : '—';
+      document.getElementById('hra-c3-tag').innerHTML = c3 === minVal ? `<span class="pill-badge pill-ok">Lowest (Applies)</span>` : '—';
+
+      const panNote = document.getElementById('hra-pan-note');
+      if (rentPaid > 600000) {
+        panNote.innerText = 'Landlord PAN + 2% monthly rent TDS (> ₹50k/mo) required';
+      } else if (rentPaid > 100000) {
+        panNote.innerText = 'Landlord PAN mandatory (annual rent > ₹1,00,000)';
+      } else {
+        panNote.innerText = 'Landlord PAN not mandatory (annual rent ≤ ₹1,00,000)';
+      }
+
+      const verdict = document.getElementById('hra-verdict');
+      if (exemptHRA > 0) {
+        verdict.innerHTML = `🏠 <strong>HRA Exemption Eligible:</strong> You can claim <strong>${fmt(exemptHRA)}</strong> as exempt HRA under the <strong>Old Tax Regime</strong> (leaving <strong>${fmt(taxableHRA)}</strong> taxable).`;
+      } else {
+        verdict.innerHTML = `ℹ️ <strong>Zero HRA Exemption:</strong> Annual rent paid does not exceed 10% of Basic + DA (<strong>${fmt(0.10 * salary)}</strong>), so no HRA exemption is available.`;
+      }
+    }
+
+    // TAB 4: CAPITAL GAINS TAX CALCULATOR (SHARES & MUTUAL FUNDS)
+    function runCapitalGainsCalc() {
+      const asset = document.getElementById('cg-asset').value;
+      const holding = document.getElementById('cg-holding').value;
+      const saleVal = Math.max(0, parseFloat(document.getElementById('cg-sale').value) || 0);
+      const costVal = Math.max(0, parseFloat(document.getElementById('cg-cost').value) || 0);
+      const expVal = Math.max(0, parseFloat(document.getElementById('cg-expenses').value) || 0);
+      const slabRate = parseFloat(document.getElementById('cg-slab').value) || 0;
+
+      const fmt = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+      const netGain = saleVal - costVal - expVal;
+
+      let rate = 0;
+      let rateDesc = '';
+      let exempt112A = 0;
+
+      if (asset === 'debtmf') {
+        rate = slabRate;
+        rateDesc = `Taxed at Applicable Slab Rate (${Math.round(rate * 100)}%)`;
+      } else if (asset === 'equity') {
+        if (holding === 'ltcg') {
+          rate = 0.125;
+          rateDesc = '12.5% LTCG (u/s 112A above ₹1,25,000)';
+          if (netGain > 0) {
+            exempt112A = Math.min(netGain, 125000);
+          }
+        } else {
+          rate = 0.20;
+          rateDesc = '20% STCG (u/s 111A)';
+        }
+      } else {
+        if (holding === 'ltcg') {
+          rate = 0.125;
+          rateDesc = '12.5% LTCG (Without Indexation)';
+        } else {
+          rate = slabRate;
+          rateDesc = `Taxed at Applicable Slab Rate (${Math.round(rate * 100)}%)`;
+        }
+      }
+
+      const taxableGain = Math.max(0, netGain - exempt112A);
+      const baseTax = taxableGain * rate;
+      const cess = baseTax * 0.04;
+      const totalTax = Math.round(baseTax + cess);
+
+      document.getElementById('cg-net-gain').innerText = (netGain < 0 ? '-' : '') + fmt(Math.abs(netGain));
+      document.getElementById('cg-tax-rate-label').innerText = rateDesc;
+      document.getElementById('cg-total-tax').innerText = fmt(totalTax);
+
+      document.getElementById('cg-row-sale').innerText = fmt(saleVal);
+      document.getElementById('cg-row-cost').innerText = fmt(costVal + expVal);
+      document.getElementById('cg-row-gain').innerText = (netGain < 0 ? '-' : '') + fmt(Math.abs(netGain));
+      document.getElementById('cg-row-exempt').innerText = fmt(exempt112A);
+      document.getElementById('cg-row-taxable').innerText = fmt(taxableGain);
+      document.getElementById('cg-row-basetax').innerText = fmt(baseTax);
+      document.getElementById('cg-row-cess').innerText = fmt(cess);
+
+      const verdict = document.getElementById('cg-verdict');
+      if (netGain < 0) {
+        verdict.innerHTML = `📉 <strong>Capital Loss of ${fmt(Math.abs(netGain))}:</strong> No capital gains tax applies. File your return on or before the due date (ITR-2 / ITR-3) to carry forward eligible losses for up to 8 assessment years.`;
+      } else if (totalTax === 0 && exempt112A > 0) {
+        verdict.innerHTML = `✅ <strong>Within ₹1,25,000 Annual Exemption:</strong> Your Long-Term Capital Gain of <strong>${fmt(netGain)}</strong> is fully covered under the ₹1.25 Lakh annual exemption, resulting in <strong>₹0</strong> tax.`;
+      } else {
+        verdict.innerHTML = `📈 <strong>Estimated Capital Gains Tax:</strong> On a net gain of <strong>${fmt(netGain)}</strong> (${rateDesc}), total estimated tax including 4% cess is <strong>${fmt(totalTax)}</strong>.`;
+      }
+    }
+
+    // Initial lifecycle calculation load across all 4 tabs
     runLiveTaxComparison();
+    runAdvanceTaxCalc();
+    runHRACalc();
+    runCapitalGainsCalc();
     window.addEventListener('DOMContentLoaded', () => {
       runLiveTaxComparison();
+      runAdvanceTaxCalc();
+      runHRACalc();
+      runCapitalGainsCalc();
     });
   </script>
   <script src="//code.tidio.co/16t66k3229aewmimwnztfv9yawzcscav.js" async></script>
