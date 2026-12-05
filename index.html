@@ -2002,16 +2002,6 @@
           <div class="testi-card-v2">
             <div>
               <div class="testi-stars">★★★★★</div>
-              <p class="testi-text">"Clear guidance on demystifying direct and indirect tax requirements with structured support throughout the filing process."</p>
-            </div>
-            <div class="testi-author">
-              <div class="testi-avatar" style="background:#e8f0fe;color:#4285F4">P</div>
-              <div class="testi-author-info"><strong>Pratiksha</strong><span>Google Review · Mar 2025</span></div>
-            </div>
-          </div>
-          <div class="testi-card-v2">
-            <div>
-              <div class="testi-stars">★★★★★</div>
               <p class="testi-text">"Professional and patient approach. Guided me clearly through all my taxation and compliance questions."</p>
             </div>
             <div class="testi-author">
@@ -2041,12 +2031,10 @@
           </div>
         </div>
       </div>
-      <div class="testi-nav">
-        <button class="testi-arrow" onclick="moveCarousel(-1)" aria-label="Previous review">&#8592;</button>
-        <button class="testi-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
-        <button class="testi-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
-        <button class="testi-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
-        <button class="testi-arrow" onclick="moveCarousel(1)" aria-label="Next review">&#8594;</button>
+      <div class="testi-nav" id="testiNav">
+        <button type="button" class="testi-arrow" id="testiPrev" aria-label="Previous review">&#8592;</button>
+        <div id="testiDots" style="display:flex;gap:8px;align-items:center;"></div>
+        <button type="button" class="testi-arrow" id="testiNext" aria-label="Next review">&#8594;</button>
       </div>
     </div>
   </section>
@@ -2255,13 +2243,7 @@
           body: JSON.stringify({ name, contact, service: service || 'General Query', message: msg || '—' })
         });
       } catch (e) { }
-      const waMsg = encodeURIComponent('Hi CA Pulkit,
-
-Name: ' + name + '
-Area: ' + (service || 'General Query') + '
-Message: ' + (msg || 'I would like to know more about your services.') + '
-
-Contact: ' + contact);
+      const waMsg = encodeURIComponent('Hi CA Pulkit,\n\nName: ' + name + '\nArea: ' + (service || 'General Query') + '\nMessage: ' + (msg || 'I would like to know more about your services.') + '\n\nContact: ' + contact);
       window.open('https://wa.me/918265860757?text=' + waMsg, '_blank');
       btn.textContent = 'Send Message →'; btn.disabled = false;
       document.getElementById('cf-success').style.display = 'block';
@@ -2473,23 +2455,98 @@ Contact: ' + contact);
 
     // TESTIMONIAL CAROUSEL
     let testiIndex = 0;
-    function getVisible() { return window.innerWidth <= 768 ? 1 : 2; }
-    function getMax() { return 4 - getVisible(); }
+    let testiTimer = null;
+
+    function getVisible() {
+      return window.innerWidth <= 768 ? 1 : 2;
+    }
+
+    function getMax() {
+      const track = document.getElementById('testiTrack');
+      const total = track ? track.children.length : 0;
+      return Math.max(0, total - getVisible());
+    }
+
+    function renderCarouselDots() {
+      const dotsWrap = document.getElementById('testiDots');
+      if (!dotsWrap) return;
+      const count = getMax() + 1;
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'testi-dot' + (i === testiIndex ? ' active' : '');
+        dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+        dot.addEventListener('click', () => {
+          goToSlide(i);
+          resetCarouselTimer();
+        });
+        dotsWrap.appendChild(dot);
+      }
+    }
+
     function updateCarousel() {
       const track = document.getElementById('testiTrack');
       if (!track || !track.children.length) return;
+      const maxIdx = getMax();
+      testiIndex = Math.max(0, Math.min(testiIndex, maxIdx));
       const cardWidth = track.children[0].getBoundingClientRect().width + 16;
-      testiIndex = Math.min(testiIndex, getMax());
       track.style.transform = `translateX(-${testiIndex * cardWidth}px)`;
-      document.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === testiIndex));
+      const dots = document.querySelectorAll('#testiDots .testi-dot');
+      if (dots.length !== maxIdx + 1) {
+        renderCarouselDots();
+      } else {
+        dots.forEach((d, i) => d.classList.toggle('active', i === testiIndex));
+      }
     }
-    function moveCarousel(dir) { testiIndex = Math.max(0, Math.min(testiIndex + dir, getMax())); updateCarousel(); }
-    function goToSlide(i) { testiIndex = Math.min(i, getMax()); updateCarousel(); }
-    setInterval(() => { testiIndex = testiIndex >= getMax() ? 0 : testiIndex + 1; updateCarousel(); }, 4000);
-    window.addEventListener('resize', updateCarousel);
+
+    function moveCarousel(dir) {
+      const maxIdx = getMax();
+      if (maxIdx === 0) return;
+      testiIndex += dir;
+      if (testiIndex > maxIdx) testiIndex = 0;
+      if (testiIndex < 0) testiIndex = maxIdx;
+      updateCarousel();
+    }
+
+    function goToSlide(i) {
+      testiIndex = Math.max(0, Math.min(i, getMax()));
+      updateCarousel();
+    }
+
+    function resetCarouselTimer() {
+      if (testiTimer) clearInterval(testiTimer);
+      testiTimer = setInterval(() => {
+        moveCarousel(1);
+      }, 4500);
+    }
+
+    const prevBtn = document.getElementById('testiPrev');
+    const nextBtn = document.getElementById('testiNext');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        moveCarousel(-1);
+        resetCarouselTimer();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        moveCarousel(1);
+        resetCarouselTimer();
+      });
+    }
+
+    renderCarouselDots();
+    updateCarousel();
+    resetCarouselTimer();
+    window.addEventListener('resize', () => {
+      renderCarouselDots();
+      updateCarousel();
+    });
     window.addEventListener('load', updateCarousel);
 
     // Initial lifecycle calculation load
+    runLiveTaxComparison();
     window.addEventListener('DOMContentLoaded', () => {
       runLiveTaxComparison();
     });
