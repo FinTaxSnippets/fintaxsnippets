@@ -371,15 +371,6 @@
       gap: 8px;
     }
 
-    .li-widget-slot {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow-sm);
-    }
-
     /* LAYOUT */
     .wrap,
     .sec-inner {
@@ -1973,18 +1964,100 @@
       }
     }
 
-    /* PRINT / SAVE COMPUTATION AS PDF */
+    /* PRINT / SAVE COMPUTATION AS PDF (ISOLATES ONLY ACTIVE CALCULATION + WATERMARK) */
+    .print-sheet-header,
+    .print-sheet-footer,
+    .print-watermark {
+      display: none;
+    }
+
     @media print {
-      nav, .wa-float, .toolkit-tabs, .preset-bar, .filter-toolbar, footer, #contact, #testimonials, #blog, #privacy-policy {
-        display: none !important;
+      @page {
+        margin: 14mm;
       }
       body {
         background: #fff !important;
-        color: #000 !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .tool-panel, .breakdown-box {
+      body.printing-calc > *:not(#tools) {
+        display: none !important;
+      }
+      body.printing-calc #tools {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+        position: relative !important;
+      }
+      body.printing-calc #tools .sec-badge,
+      body.printing-calc #tools > .sec-inner > h2,
+      body.printing-calc #tools > .sec-inner > .lead,
+      body.printing-calc .fy-bar,
+      body.printing-calc .toolkit-tabs,
+      body.printing-calc .preset-bar,
+      body.printing-calc .btn-ghost,
+      body.printing-calc .tool-tab-pane:not(.active),
+      body.printing-calc #tidio-chat,
+      body.printing-calc iframe {
+        display: none !important;
+      }
+      body.printing-calc .sec-inner {
+        max-width: 100% !important;
+        padding: 0 !important;
+        position: relative !important;
+        z-index: 2 !important;
+      }
+      body.printing-calc .tool-panel.active {
         box-shadow: none !important;
-        border: 1px solid #ccc !important;
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+      body.printing-calc .print-watermark {
+        display: flex !important;
+        position: fixed !important;
+        inset: 0 !important;
+        align-items: center !important;
+        justify-content: center !important;
+        pointer-events: none !important;
+        z-index: 1 !important;
+        overflow: hidden !important;
+      }
+      body.printing-calc .print-watermark-text {
+        font-family: 'Playfair Display', serif !important;
+        font-size: 74px !important;
+        font-weight: 700 !important;
+        color: rgba(11, 60, 93, 0.08) !important;
+        transform: rotate(-32deg) !important;
+        letter-spacing: 0.06em !important;
+        white-space: nowrap !important;
+        user-select: none !important;
+      }
+      body.printing-calc .print-sheet-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #0B3C5D;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+      body.printing-calc .print-sheet-footer {
+        display: block !important;
+        margin-top: 18px;
+        padding-top: 10px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 11px;
+        color: #475569;
+        line-height: 1.55;
+      }
+      body.printing-calc .breakdown-box,
+      body.printing-calc .result-card,
+      body.printing-calc .staircase-box {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        break-inside: avoid;
       }
     }
   </style>
@@ -2214,6 +2287,26 @@
         </button>
       </div>
 
+      <!-- PRINT-ONLY DIAGONAL WATERMARK -->
+      <div class="print-watermark" aria-hidden="true">
+        <div class="print-watermark-text">FinTaxSnippets</div>
+      </div>
+
+      <!-- PRINT-ONLY COMPUTATION SHEET HEADER -->
+      <div class="print-sheet-header" id="print-sheet-header">
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#0B3C5D;">FinTaxSnippets</div>
+          <div style="font-size:13px;font-weight:700;color:#0f172a;margin-top:3px;" id="print-calc-title">FY 2026-27 Tax Computation Summary</div>
+          <div style="font-size:11.5px;color:#475569;margin-top:2px;">Applicable Law: Income-tax Act, 2025 (Tax Year 2026-27)</div>
+        </div>
+        <div style="text-align:right;font-size:11.5px;color:#334155;line-height:1.5;">
+          <div><strong>Downloaded from:</strong> https://fintaxsnippets.com</div>
+          <div><strong>Prepared via:</strong> CA Pulkit Garg (ICAI M. No. 439068)</div>
+          <div id="print-calc-date">Download Date &amp; Time: —</div>
+          <div id="print-calc-ref">Reference ID: —</div>
+        </div>
+      </div>
+
       <!-- TAB 1: OLD VS NEW REGIME + SLAB STAIRCASE -->
       <div id="tab-regime" class="tool-panel tool-tab-pane active">
         <div class="preset-bar">
@@ -2355,7 +2448,7 @@
         </div>
         <div class="calc-actions-bar">
           <p class="calc-disclaimer">*Assumes normal slab-rate income for individuals in FY 2026-27. For short-term or long-term capital gains on equity/mutual funds, switch to Tab 4.</p>
-          <button type="button" class="btn-ghost" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn-ghost" onclick="printActiveCalculation('Old vs. New Tax Regime Comparison (FY 2026-27)')">🖨️ Print / Save PDF</button>
         </div>
       </div>
 
@@ -2435,7 +2528,7 @@
         </div>
         <div class="calc-actions-bar">
           <p class="calc-disclaimer">*Deferment interest is estimated at 1% per month for 3 months on Q1–Q3 shortfalls (with safe-harbor relief if paid ≥ 12% in Q1 and ≥ 36% in Q2) and 1% for 1 month on Q4 shortfall.</p>
-          <button type="button" class="btn-ghost" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn-ghost" onclick="printActiveCalculation('Advance Tax & Deferment Interest Schedule (FY 2026-27)')">🖨️ Print / Save PDF</button>
         </div>
       </div>
 
@@ -2514,7 +2607,7 @@
         </div>
         <div class="calc-actions-bar">
           <p class="calc-disclaimer">*HRA exemption applies only under the Old Tax Regime. Quoting landlord PAN is required if annual rent exceeds ₹1,00,000; 2% TDS applies if monthly rent exceeds ₹50,000.</p>
-          <button type="button" class="btn-ghost" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn-ghost" onclick="printActiveCalculation('HRA Exemption Computation (Old Tax Regime)')">🖨️ Print / Save PDF</button>
         </div>
       </div>
 
@@ -2621,7 +2714,18 @@
         </div>
         <div class="calc-actions-bar">
           <p class="calc-disclaimer">*Reflects 20% STCG on listed equity, 12.5% LTCG above ₹1,25,000 on listed equity, 12.5% LTCG without indexation on other assets, and slab rate on specified debt mutual funds.</p>
-          <button type="button" class="btn-ghost" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn-ghost" onclick="printActiveCalculation('Capital Gains Tax Computation (FY 2026-27)')">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- PRINT-ONLY COMPUTATION SHEET FOOTER -->
+      <div class="print-sheet-footer" id="print-sheet-footer">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px;">
+          <span><strong>Source:</strong> Downloaded from FinTaxSnippets (https://fintaxsnippets.com)</span>
+          <span id="print-footer-stamp">Generated on: —</span>
+        </div>
+        <div>
+          <strong>Note:</strong> This computation sheet is generated for informational and tax estimation purposes based on user-entered figures under the Income-tax Act, 2025 (FY 2026-27). For personalized tax filing or advisory, connect via fintaxsnippets.com or +91-8265860757.
         </div>
       </div>
     </div>
@@ -3038,7 +3142,6 @@
             </div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -3239,6 +3342,42 @@
       const btn = document.querySelector(`.toolkit-tab-btn[data-tab="${tabId}"]`);
       switchToolTab(tabId, btn);
     }
+
+    let originalDocTitle = document.title;
+
+    function printActiveCalculation(sheetTitle) {
+      const titleEl = document.getElementById('print-calc-title');
+      const dateEl = document.getElementById('print-calc-date');
+      const refEl = document.getElementById('print-calc-ref');
+      const footerStampEl = document.getElementById('print-footer-stamp');
+
+      const nowObj = new Date();
+      const dateStr = nowObj.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const timeStr = nowObj.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+      const fullTimestamp = `${dateStr} at ${timeStr} IST`;
+      const refCode = 'FTS-' + nowObj.getFullYear() + String(nowObj.getMonth() + 1).padStart(2, '0') + String(nowObj.getDate()).padStart(2, '0') + '-' + Math.floor(1000 + Math.random() * 9000);
+
+      const cleanTitle = sheetTitle || 'FY 2026-27 Tax Computation Summary';
+      if (titleEl) titleEl.innerText = cleanTitle;
+      if (dateEl) dateEl.innerHTML = `<strong>Download Date:</strong> ${fullTimestamp}`;
+      if (refEl) refEl.innerHTML = `<strong>Document Ref:</strong> ${refCode}`;
+      if (footerStampEl) footerStampEl.innerText = `Downloaded on ${fullTimestamp} | Ref: ${refCode}`;
+
+      originalDocTitle = document.title;
+      document.title = `FinTaxSnippets - ${cleanTitle}`;
+
+      document.body.classList.add('printing-calc');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-calc');
+        document.title = originalDocTitle;
+      }, 500);
+    }
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing-calc');
+      document.title = originalDocTitle;
+    });
 
     function applySalaryPreset(grossAmt) {
       document.getElementById('calc-salaried').value = 'yes';
