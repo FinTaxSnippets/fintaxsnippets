@@ -312,6 +312,74 @@
       color: var(--green);
     }
 
+    /* MOBILE MENU BUTTON & DRAWER */
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0.85rem 1.5rem 1.1rem;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text2);
+      text-decoration: none;
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    /* LINKEDIN AUTO-SYNC FEED & CURATED HIGHLIGHTS */
+    .li-feed-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .li-profile-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .li-widget-slot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
     /* LAYOUT */
     .wrap,
     .sec-inner {
@@ -1879,6 +1947,10 @@
         display: none;
       }
 
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
       .col2,
       .col2-rev,
       .hub-grid,
@@ -1931,8 +2003,9 @@
         <a href="#tools">Calculators</a>
         <a href="#tds-mapper">TDS Codes</a>
         <a href="#compliance-calendar">Calendar</a>
+        <a href="#fastds-scheme">FAST-DS</a>
         <a href="#services-detail">Services</a>
-        <a href="#faq">FAQ</a>
+        <a href="#blog">Updates</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-right">
@@ -1941,7 +2014,18 @@
         </button>
         <button type="button" class="theme-btn-icon" id="toggle-label" onclick="toggleTheme()" title="Toggle dark/light mode">☀️</button>
         <a class="btn-primary" href="https://calendly.com/capulkitgarg" target="_blank" rel="noopener">Consult</a>
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open menu">☰</button>
       </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#tools" onclick="toggleMobileNav()">🧮 Tax Calculators (FY 2026-27)</a>
+      <a href="#tds-mapper" onclick="toggleMobileNav()">🧾 TDS / TCS Codes (1961 vs 2025)</a>
+      <a href="#compliance-calendar" onclick="toggleMobileNav()">📅 Compliance Calendar</a>
+      <a href="#fastds-scheme" onclick="toggleMobileNav()">🌍 FAST-DS 2026 Scheme</a>
+      <a href="#services-detail" onclick="toggleMobileNav()">⚖️ Practice Areas</a>
+      <a href="#blog" onclick="toggleMobileNav()">💼 LinkedIn &amp; Tax Updates</a>
+      <a href="#faq" onclick="toggleMobileNav()">❓ FAQ</a>
+      <a href="#contact" onclick="toggleMobileNav()">✉️ Contact</a>
     </div>
   </nav>
 
@@ -2644,6 +2728,8 @@
         </table>
       </div>
 
+      <p class="calc-disclaimer" style="margin-top:-1rem; margin-bottom:1.5rem;">*<strong>Foreign Bank Account Valuation Note (Rule 3(1)(e) of FAST-DS Rules, 2026):</strong> For an overseas bank account, the value is the aggregate of all deposits made in the account since its opening (excluding redeposits of earlier withdrawals), rather than solely the closing balance on 31 March 2026.</p>
+
       <!-- INTERACTIVE FAST-DS ESTIMATOR & WORKFLOW -->
       <div class="tool-panel" style="margin-bottom: 1.75rem;">
         <div class="staircase-head" style="margin-bottom: 1.15rem;">
@@ -2885,103 +2971,71 @@
 
   <div class="divider"></div>
 
-  <!-- CLIENT FEEDBACK -->
-  <section id="testimonials" class="sec" style="background: var(--bg2);">
-    <div class="sec-inner">
-      <div class="sec-badge">Client Feedback</div>
-      <h2>Google Profile Feedback</h2>
-      <p class="lead" style="margin-bottom:0;">Feedback shared by clients on our public Google Business Profile.</p>
-      <a href="https://share.google/lzfNvJQ6Jl5Xmna3X" class="testi-google-link" target="_blank" rel="noopener">
-        View Profile on Google →
-      </a>
-      <div class="testi-carousel">
-        <div class="testi-track" id="testiTrack">
-          <div class="testi-card-v2">
-            <div>
-              <div class="testi-stars">★★★★★</div>
-              <p class="testi-text">"Professional and patient approach. Guided me clearly through all my taxation and compliance questions."</p>
-            </div>
-            <div class="testi-author">
-              <div class="testi-avatar" style="background:#e8f8ed;color:#1d8a52">U</div>
-              <div class="testi-author-info"><strong>Utkarsh</strong><span>Google Review · Jan 2025</span></div>
-            </div>
-          </div>
-          <div class="testi-card-v2">
-            <div>
-              <div class="testi-stars">★★★★★</div>
-              <p class="testi-text">"Very responsive and thorough with tax documentation. Made the entire ITR filing smooth and transparent."</p>
-            </div>
-            <div class="testi-author">
-              <div class="testi-avatar" style="background:#fff3e0;color:#c26a00">I</div>
-              <div class="testi-author-info"><strong>Irfan</strong><span>Google Review · Feb 2025</span></div>
-            </div>
-          </div>
-          <div class="testi-card-v2">
-            <div>
-              <div class="testi-stars">★★★★★</div>
-              <p class="testi-text">"Explained the nuances of taxation clearly and helped bring full clarity to my return filing."</p>
-            </div>
-            <div class="testi-author">
-              <div class="testi-avatar" style="background:#fce8f3;color:#c2185b">S</div>
-              <div class="testi-author-info"><strong>Shakti</strong><span>Google Review · Dec 2024</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="testi-nav" id="testiNav">
-        <button type="button" class="testi-arrow" id="testiPrev" aria-label="Previous review">&#8592;</button>
-        <div id="testiDots" style="display:flex;gap:8px;align-items:center;"></div>
-        <button type="button" class="testi-arrow" id="testiNext" aria-label="Next review">&#8594;</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- EDUCATIONAL INSIGHTS -->
+  <!-- LINKEDIN LIVE UPDATES & EDUCATIONAL SNIPPETS -->
   <section id="blog" class="sec">
     <div class="sec-inner">
-      <div class="sec-badge">Tax Insights</div>
-      <h2>Educational Snippets &amp; Guides</h2>
-      <p class="lead">Practical explanations on ITR compliance, TDS credits, and AIS verification from FinTaxSnippets.</p>
-
-      <div id="blog-grid" class="blog-grid">
-        <div class="blog-card">
-          <div class="blog-card-img-placeholder">📊</div>
-          <div class="blog-card-body">
-            <div class="blog-card-date">Income Tax Compliance</div>
-            <div class="blog-card-title">Do You Need to File an ITR Even If Tax Payable Is ₹0?</div>
-            <div class="blog-card-desc">Having zero final tax liability does not automatically exempt you from filing. Learn when ITR filing remains mandatory due to gross income thresholds, TDS refunds, or high-value transactions.</div>
-            <a href="https://www.instagram.com/reel/DJgLWnlhi5A/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-              target="_blank" rel="noopener" class="blog-card-link">
-              Watch Reel on Instagram →
-            </a>
-          </div>
+      <div class="li-feed-header-bar">
+        <div>
+          <div class="sec-badge">Knowledge &amp; LinkedIn Updates</div>
+          <h2>Latest Posts &amp; Tax Snippets</h2>
+          <p class="lead" style="margin-bottom:0;">Regulatory updates, Income-tax Act 2025 explainers, and compliance notes from CA Pulkit Garg &amp; FinTaxSnippets.</p>
         </div>
-
-        <div class="blog-card">
-          <div class="blog-card-img-placeholder">💰</div>
-          <div class="blog-card-body">
-            <div class="blog-card-date">TDS &amp; Refunds</div>
-            <div class="blog-card-title">Common Misconception Around Employer TDS &amp; ITR Refunds</div>
-            <div class="blog-card-desc">Filing an ITR does not automatically refund all TDS deducted by your employer—only excess tax deducted beyond your actual slab liability is refundable.</div>
-            <a href="https://www.instagram.com/reel/DNsG8_xQkVN/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-              target="_blank" rel="noopener" class="blog-card-link">
-              Watch Reel on Instagram →
-            </a>
-          </div>
+        <div class="li-profile-pills">
+          <a href="https://www.linkedin.com/in/capulkitgarg" target="_blank" rel="noopener" class="btn-ghost">💼 CA Pulkit Garg (LinkedIn) →</a>
+          <a href="https://www.linkedin.com/company/fintaxsnippets" target="_blank" rel="noopener" class="btn-ghost">🏛️ FinTaxSnippets Page →</a>
         </div>
+      </div>
 
-        <div class="blog-card">
-          <div class="blog-card-img-placeholder">📈</div>
-          <div class="blog-card-body">
-            <div class="blog-card-date">AIS Verification</div>
-            <div class="blog-card-title">AIS Feedback Explained: Why Reviewing AIS Before Filing Matters</div>
-            <div class="blog-card-desc">Your Annual Information Statement reflects financial data reported to the Income Tax Department. Reviewing and submitting feedback on duplicate or incorrect entries prevents mismatches.</div>
-            <a href="https://www.instagram.com/reel/DMK1iL1BAox/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-              target="_blank" rel="noopener" class="blog-card-link">
-              Watch Reel on Instagram →
-            </a>
+      <!-- AUTO-SYNC LINKEDIN FEED SLOT (PASTE SOCIABLEKIT / ELFSIGHT / LINKEDINEMBED SCRIPT HERE) -->
+      <div id="linkedin-live-feed" class="li-widget-slot">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);">
+          <strong style="font-size:14px;color:var(--text);">🔄 Live LinkedIn Stream (Personal &amp; FinTaxSnippets Page)</strong>
+          <span class="pill-badge pill-info">Auto-Sync Ready</span>
+        </div>
+        <!--
+          TO ENABLE AUTOMATIC SYNC WHENEVER YOU POST ON LINKEDIN:
+          1. Create a free LinkedIn Feed widget on SociableKIT (sociablekit.com) or Elfsight (elfsight.com)
+             combining https://www.linkedin.com/in/capulkitgarg and your FinTaxSnippets LinkedIn Page URL.
+          2. Paste the generated <div class="..."></div> and <script src="..."></script> snippet right below this comment.
+        -->
+        <div id="blog-grid" class="blog-grid" style="margin-top:0;">
+          <div class="blog-card">
+            <div class="blog-card-img-placeholder">📊</div>
+            <div class="blog-card-body">
+              <div class="blog-card-date">Income Tax Compliance</div>
+              <div class="blog-card-title">Do You Need to File an ITR Even If Tax Payable Is ₹0?</div>
+              <div class="blog-card-desc">Having zero final tax liability does not automatically exempt you from filing. Learn when ITR filing remains mandatory due to gross income thresholds, TDS refunds, or high-value transactions.</div>
+              <a href="https://www.instagram.com/reel/DJgLWnlhi5A/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+                target="_blank" rel="noopener" class="blog-card-link">
+                View Explainer →
+              </a>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-card-img-placeholder">💰</div>
+            <div class="blog-card-body">
+              <div class="blog-card-date">TDS &amp; Refunds</div>
+              <div class="blog-card-title">Common Misconception Around Employer TDS &amp; ITR Refunds</div>
+              <div class="blog-card-desc">Filing an ITR does not automatically refund all TDS deducted by your employer—only excess tax deducted beyond your actual slab liability is refundable.</div>
+              <a href="https://www.instagram.com/reel/DNsG8_xQkVN/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+                target="_blank" rel="noopener" class="blog-card-link">
+                View Explainer →
+              </a>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-card-img-placeholder">📈</div>
+            <div class="blog-card-body">
+              <div class="blog-card-date">AIS Verification</div>
+              <div class="blog-card-title">AIS Feedback Explained: Why Reviewing AIS Before Filing Matters</div>
+              <div class="blog-card-desc">Your Annual Information Statement reflects financial data reported to the Income Tax Department. Reviewing and submitting feedback on duplicate or incorrect entries prevents mismatches.</div>
+              <a href="https://www.instagram.com/reel/DMK1iL1BAox/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+                target="_blank" rel="noopener" class="blog-card-link">
+                View Explainer →
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -3037,7 +3091,11 @@
           </a>
           <a class="contact-opt" href="https://wa.me/918265860757" target="_blank" rel="noopener">
             <div class="contact-icon">💬</div>
-            <div><strong>WhatsApp</strong><span>+91-8265860757</span></div>
+            <div><strong>Telephone / WhatsApp</strong><span>+91-8265860757</span></div>
+          </a>
+          <a class="contact-opt" href="mailto:capulkitgarg@fintaxsnippets.com">
+            <div class="contact-icon">✉️</div>
+            <div><strong>Email &amp; Office Location</strong><span>capulkitgarg@fintaxsnippets.com · NCR / Uttar Pradesh, India</span></div>
           </a>
           <a class="contact-opt" href="https://www.instagram.com/fintaxsnippets" target="_blank" rel="noopener">
             <div class="contact-icon">📱</div>
@@ -3101,7 +3159,7 @@
         </svg></a>
     </div>
     <p style="font-size:12px;color:var(--text3);margin-bottom:6px;">
-      CA Membership No: 439068 (ICAI)
+      CA Pulkit Garg · ICAI Membership No: 439068 · Tel: +91-8265860757 · Email: capulkitgarg@fintaxsnippets.com · India
     </p>
     <p style="font-size:12px;color:var(--text3);">
       Last Updated: December 2026
@@ -3733,56 +3791,11 @@
       }
     });
 
-    // TESTIMONIAL CAROUSEL
-    let testiIndex = 0;
-    let testiTimer = null;
-    function getVisible() { return window.innerWidth <= 880 ? 1 : 2; }
-    function getMax() {
-      const track = document.getElementById('testiTrack');
-      const total = track ? track.children.length : 0;
-      return Math.max(0, total - getVisible());
+    // MOBILE DRAWER TOGGLE
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('open');
     }
-    function renderCarouselDots() {
-      const dotsWrap = document.getElementById('testiDots');
-      if (!dotsWrap) return;
-      const count = getMax() + 1;
-      dotsWrap.innerHTML = '';
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'testi-dot' + (i === testiIndex ? ' active' : '');
-        dot.addEventListener('click', () => { goToSlide(i); resetCarouselTimer(); });
-        dotsWrap.appendChild(dot);
-      }
-    }
-    function updateCarousel() {
-      const track = document.getElementById('testiTrack');
-      if (!track || !track.children.length) return;
-      const maxIdx = getMax();
-      testiIndex = Math.max(0, Math.min(testiIndex, maxIdx));
-      const cardWidth = track.children[0].getBoundingClientRect().width + 16;
-      track.style.transform = `translateX(-${testiIndex * cardWidth}px)`;
-      const dots = document.querySelectorAll('#testiDots .testi-dot');
-      if (dots.length !== maxIdx + 1) renderCarouselDots();
-      else dots.forEach((d, i) => d.classList.toggle('active', i === testiIndex));
-    }
-    function moveCarousel(dir) {
-      const maxIdx = getMax();
-      if (maxIdx === 0) return;
-      testiIndex = (testiIndex + dir + maxIdx + 1) % (maxIdx + 1);
-      updateCarousel();
-    }
-    function goToSlide(i) {
-      testiIndex = Math.max(0, Math.min(i, getMax()));
-      updateCarousel();
-    }
-    function resetCarouselTimer() {
-      if (testiTimer) clearInterval(testiTimer);
-      testiTimer = setInterval(() => moveCarousel(1), 4500);
-    }
-
-    document.getElementById('testiPrev').addEventListener('click', () => { moveCarousel(-1); resetCarouselTimer(); });
-    document.getElementById('testiNext').addEventListener('click', () => { moveCarousel(1); resetCarouselTimer(); });
 
     // FAST-DS 2026 ESTIMATOR
     function runFastDSCalc() {
@@ -3839,12 +3852,7 @@
     runAdvanceTaxCalc();
     runHRACalc();
     runCapitalGainsCalc();
-    renderCarouselDots();
-    updateCarousel();
-    resetCarouselTimer();
 
-    window.addEventListener('resize', () => { renderCarouselDots(); updateCarousel(); });
-    window.addEventListener('load', updateCarousel);
   </script>
   <script src="//code.tidio.co/16t66k3229aewmimwnztfv9yawzcscav.js" async></script>
 </body>
