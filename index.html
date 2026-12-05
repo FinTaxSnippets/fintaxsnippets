@@ -1887,8 +1887,9 @@
       .tool-grid,
       .result-cards,
       .blog-grid,
-      .privacy-box {
-        grid-template-columns: 1fr;
+      .privacy-box,
+      #fastds-scheme .cred-grid {
+        grid-template-columns: 1fr !important;
       }
 
       .staircase-grid {
@@ -2080,6 +2081,18 @@
             <div class="hub-desc">Filterable Income Tax, TDS/TCS, and GST due dates with one-click Google Calendar reminders and WhatsApp sharing.</div>
           </div>
           <div class="hub-cta">View Due Dates →</div>
+        </a>
+
+        <a href="#fastds-scheme" class="hub-card">
+          <div>
+            <div class="hub-top">
+              <div class="hub-icon">🌍</div>
+              <span class="hub-tag">Window Open Till 31 Dec 2026</span>
+            </div>
+            <div class="hub-title">FAST-DS 2026 (Foreign Assets Scheme)</div>
+            <div class="hub-desc">One-time voluntary disclosure scheme (Finance Act, 2026) for small foreign assets/income—check eligibility, 60% vs ₹1L fee, and Form 1–4 workflow.</div>
+          </div>
+          <div class="hub-cta">Check FAST-DS Guide &amp; Estimator →</div>
         </a>
       </div>
     </div>
@@ -2596,6 +2609,104 @@
 
   <div class="divider"></div>
 
+  <!-- FAST-DS 2026: FOREIGN ASSETS OF SMALL TAXPAYERS DISCLOSURE SCHEME -->
+  <section id="fastds-scheme" class="sec">
+    <div class="sec-inner">
+      <div class="sec-badge">One-Time Compliance Window · Open Till 31 Dec 2026</div>
+      <h2>FAST-DS 2026: Foreign Assets of Small Taxpayers Disclosure Scheme</h2>
+      <p class="lead">Introduced under Chapter IV (Sections 130–144) of the <strong>Finance Act, 2026</strong> and notified via FAST-DS Rules, 2026 (effective 16 August 2026), FAST-DS 2026 provides a one-time faceless window up to <strong>31 December 2026</strong> to regularize undisclosed or omitted foreign assets and income with immunity from Black Money Act, 2015 penalties and prosecution.</p>
+
+      <!-- CATEGORY COMPARISON TABLE -->
+      <div class="breakdown-box table-scroll" style="margin-bottom: 1.75rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Disclosure Category</th>
+              <th>Eligible Taxpayers &amp; Asset Scope</th>
+              <th>Aggregate Ceiling (Valued as on 31 Mar 2026)</th>
+              <th>Payable Tax / Fee (Challan ITNS 289)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--text);">Category 1: Undisclosed Foreign Asset / Income</strong><br><span class="pill-badge pill-warn" style="margin-top:4px;">Unexplained / Untaxed Source</span></td>
+              <td>Foreign income never offered to Indian tax, or foreign assets acquired out of untaxed/unexplained income where ITR was not filed or asset/income was omitted.</td>
+              <td><strong>Up to ₹1 Crore</strong><br><small style="color:var(--text3);">(Aggregate FMV as on 31.03.2026 + undisclosed foreign income)</small></td>
+              <td><strong>60% Total</strong><br><small style="color:var(--text3);">(30% Tax + 30% Equal Additional Amount)</small></td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--text);">Category 2: Explained-Source Asset Omitted in Schedule FA</strong><br><span class="pill-badge pill-ok" style="margin-top:4px;">Taxed / NRI-Period Source</span></td>
+              <td>Foreign assets acquired from income already taxed in India, or acquired while Non-Resident (RNOR/NRI), where the taxpayer failed to file ITR or omitted Schedule FA reporting.</td>
+              <td><strong>Up to ₹5 Crore</strong><br><small style="color:var(--text3);">(Aggregate value as on 31.03.2026)</small></td>
+              <td><strong>Flat ₹1,00,000 Fee</strong><br><small style="color:var(--text3);">(Irrespective of asset value up to ₹5 Cr)</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE FAST-DS ESTIMATOR & WORKFLOW -->
+      <div class="tool-panel" style="margin-bottom: 1.75rem;">
+        <div class="staircase-head" style="margin-bottom: 1.15rem;">
+          <div class="staircase-title">🧮 FAST-DS 2026 Eligibility &amp; Payable Estimator</div>
+          <div class="staircase-sub">Valuation Date: 31 March 2026 · Filing Window: 16 Aug 2026 – 31 Dec 2026</div>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool-field">
+            <label for="fastds-cat">Disclosure Category</label>
+            <select id="fastds-cat" onchange="runFastDSCalc()">
+              <option value="cat1">Category 1 — Undisclosed Foreign Asset / Income (Source Untaxed / Unexplained)</option>
+              <option value="cat2">Category 2 — Explained-Source Asset (Taxed in India / Acquired as NRI, Omitted in Schedule FA)</option>
+            </select>
+          </div>
+          <div class="tool-field">
+            <label for="fastds-val">Aggregate FMV as on 31 Mar 2026 + Undisclosed Income (₹)</label>
+            <input type="number" id="fastds-val" value="2500000" min="0" step="100000" oninput="runFastDSCalc()" />
+          </div>
+        </div>
+
+        <div id="fastds-verdict" style="background: var(--green-bg); border-left: 4px solid var(--green); padding: 14px 16px; border-radius: 8px; margin-bottom: 1.25rem; font-size: 14px; color: var(--text);">
+          Calculating FAST-DS eligibility...
+        </div>
+
+        <div class="result-cards" style="margin-bottom: 0;">
+          <div class="result-card winner">
+            <div class="result-label">Estimated Amount Payable under FAST-DS 2026</div>
+            <div class="result-val" id="fastds-payable">₹15,00,000</div>
+            <div class="result-sub" id="fastds-breakdown">30% Tax (₹7,50,000) + 30% Additional Amount (₹7,50,000)</div>
+          </div>
+          <div class="result-card">
+            <div class="result-label">Black Money Act Penalty Avoided (Comparison)</div>
+            <div class="result-val" id="fastds-bma-compare">₹30,00,000</div>
+            <div class="result-sub" id="fastds-bma-note">Standard BMA exposure: 30% tax + 90% penalty (120% total) &amp; prosecution</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-STEP PORTAL WORKFLOW -->
+      <div class="cred-grid" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="cred-item">
+          <div class="cred-icon">1️⃣</div>
+          <div class="cred-text"><strong>File Form 1 (By 31 Dec 2026)</strong><span>Submit online on e-Filing Portal (e-File → Income Tax Forms → Form 1 of FADS 2026) with valuation as on 31.03.2026.</span></div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-icon">2️⃣</div>
+          <div class="cred-text"><strong>Receive Form 2 Order</strong><span>DGIT / PDGIT (Systems) issues electronic Form 2 determining tax/fee within 1 month from the end of filing month.</span></div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-icon">3️⃣</div>
+          <div class="cred-text"><strong>Pay via Challan ITNS 289</strong><span>Pay determined amount within 2 months of Form 2 order (extendable by 2 months with 1% p.m. simple interest).</span></div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-icon">4️⃣</div>
+          <div class="cred-text"><strong>Form 3 &amp; Form 4 Immunity</strong><span>Submit payment intimation in Form 3; receive Form 4 certificate granting immunity from BMA &amp; IT Act proceedings.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
   <!-- ABOUT SECTION -->
   <section id="about" class="sec">
     <div class="sec-inner">
@@ -2944,6 +3055,7 @@
               <option>ITR Filing (FY 2026-27 / Prior Years)</option>
               <option>Tax Planning &amp; Regime Advisory</option>
               <option>Form 26AS / AIS Review</option>
+              <option>FAST-DS 2026 (Foreign Assets Disclosure)</option>
               <option>NRI Taxation</option>
               <option>Notice / Intimation Support</option>
               <option>Other / General Query</option>
@@ -3499,6 +3611,7 @@
       { iso: '2026-12-11', day: '11', mon: 'Dec 2026', cat: 'GST', title: 'GSTR-1 Monthly Return (Nov 2026)', who: 'Monthly GST Registered Taxpayers' },
       { iso: '2026-12-15', day: '15', mon: 'Dec 2026', cat: 'Income Tax', title: '3rd Installment of Advance Tax (75%)', who: 'Taxpayers with net tax ≥ ₹10,000' },
       { iso: '2026-12-20', day: '20', mon: 'Dec 2026', cat: 'GST', title: 'GSTR-3B Monthly Return & Tax Payment', who: 'Monthly GST Registered Taxpayers' },
+      { iso: '2026-12-31', day: '31', mon: 'Dec 2026', cat: 'Income Tax', title: 'FAST-DS 2026 Last Date (Form 1 Filing)', who: 'Residents / Returning NRIs disclosing eligible foreign assets/income' },
       { iso: '2026-12-31', day: '31', mon: 'Dec 2026', cat: 'Income Tax', title: 'Belated ITR (u/s 139(4)) & Fee-Free Revised ITR Cutoff (AY 2026-27)', who: 'Non-filers (with Sec 234F fee) & taxpayers revising ITR without Sec 234-I fee' },
       { iso: '2027-01-07', day: '07', mon: 'Jan 2027', cat: 'TDS/TCS', title: 'TDS / TCS Deposit for December 2026', who: 'All Deductors / Collectors' },
       { iso: '2027-01-31', day: '31', mon: 'Jan 2027', cat: 'TDS/TCS', title: 'Quarterly TDS Return (Q3: Oct–Dec 2026)', who: 'Forms 24Q, 26Q, 27Q Deductors' },
@@ -3576,6 +3689,7 @@
       { title: 'HRA Exemption Calculator (Old Regime)', desc: 'Metro (50%) vs Non-Metro (40%) least-of-three calculation', href: '#tools', tab: 'tab-hra' },
       { title: 'Capital Gains Tax Calculator (Equity & Mutual Funds)', desc: '20% STCG & 12.5% LTCG above ₹1,25,000 exemption', href: '#tools', tab: 'tab-cg' },
       { title: 'TDS / TCS Section Master Table (1961 vs 2025)', desc: 'Cross-reference old 1961 sections to Income-tax Act, 2025', href: '#tds-mapper' },
+      { title: 'FAST-DS 2026 (Foreign Assets Disclosure Scheme)', desc: 'One-time disclosure window open till 31 Dec 2026 (60% tax/fee or flat ₹1L)', href: '#fastds-scheme' },
       { title: 'Compliance Calendar FY 2026-27', desc: 'Income Tax, TDS/TCS, and GST due dates with Google Calendar export', href: '#compliance-calendar' },
       { title: 'ITR Filing & AIS / Form 26AS Reconciliation', desc: 'Professional assistance for ITR-1 to ITR-4 filings', href: '#services-detail' },
       { title: 'Privacy Policy & DPDP Act Disclosure', desc: 'Client-side browser computation & confidentiality terms', href: '#privacy-policy' }
@@ -3670,7 +3784,54 @@
     document.getElementById('testiPrev').addEventListener('click', () => { moveCarousel(-1); resetCarouselTimer(); });
     document.getElementById('testiNext').addEventListener('click', () => { moveCarousel(1); resetCarouselTimer(); });
 
+    // FAST-DS 2026 ESTIMATOR
+    function runFastDSCalc() {
+      const cat = document.getElementById('fastds-cat').value;
+      const val = Math.max(0, parseFloat(document.getElementById('fastds-val').value) || 0);
+      const fmt = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+
+      const verdict = document.getElementById('fastds-verdict');
+      const payableEl = document.getElementById('fastds-payable');
+      const breakdownEl = document.getElementById('fastds-breakdown');
+      const bmaCompEl = document.getElementById('fastds-bma-compare');
+      const bmaNoteEl = document.getElementById('fastds-bma-note');
+
+      if (cat === 'cat1') {
+        if (val > 10000000) {
+          verdict.innerHTML = `⚠️ <strong>Exceeds Category 1 Ceiling (₹1 Crore):</strong> Aggregate value of <strong>${fmt(val)}</strong> exceeds the ₹1 Crore eligibility limit for undisclosed foreign assets/income under FAST-DS 2026.`;
+          payableEl.innerText = 'Ineligible (> ₹1 Cr)';
+          breakdownEl.innerText = 'Category 1 is capped at ₹1,00,00,000 aggregate value';
+          bmaCompEl.innerText = fmt(val * 1.20);
+          bmaNoteEl.innerText = 'Standard Black Money Act exposure: 30% tax + 90% penalty (120%)';
+          return;
+        }
+        const tax30 = val * 0.30;
+        const add30 = val * 0.30;
+        const total60 = tax30 + add30;
+        verdict.innerHTML = `✅ <strong>Eligible under Category 1:</strong> File <strong>Form 1</strong> on or before <strong>31 December 2026</strong> and pay 60% via Challan <strong>ITNS 289</strong> for full immunity from Black Money Act penalty &amp; prosecution.`;
+        payableEl.innerText = fmt(total60);
+        breakdownEl.innerText = `30% Tax (${fmt(tax30)}) + 30% Equal Additional Amount (${fmt(add30)})`;
+        bmaCompEl.innerText = fmt(val * 1.20);
+        bmaNoteEl.innerText = 'Standard BMA exposure: 30% tax + 90% penalty (120% total)';
+      } else {
+        if (val > 50000000) {
+          verdict.innerHTML = `⚠️ <strong>Exceeds Category 2 Ceiling (₹5 Crore):</strong> Aggregate asset value of <strong>${fmt(val)}</strong> exceeds the ₹5 Crore eligibility limit under Category 2 of FAST-DS 2026.`;
+          payableEl.innerText = 'Ineligible (> ₹5 Cr)';
+          breakdownEl.innerText = 'Category 2 is capped at ₹5,00,00,000 aggregate value';
+          bmaCompEl.innerText = '₹10,00,000 / yr';
+          bmaNoteEl.innerText = 'Standard BMA non-disclosure penalty under Sec 42/43';
+          return;
+        }
+        verdict.innerHTML = `✅ <strong>Eligible under Category 2:</strong> File <strong>Form 1</strong> on or before <strong>31 December 2026</strong> and pay a flat fee of <strong>₹1,00,000</strong> via Challan <strong>ITNS 289</strong> to regularize omitted Schedule FA reporting.`;
+        payableEl.innerText = '₹1,00,000';
+        breakdownEl.innerText = 'Flat fee of ₹1 Lakh (for explained-source assets up to ₹5 Crore)';
+        bmaCompEl.innerText = '₹10,00,000';
+        bmaNoteEl.innerText = 'Standard BMA penalty for non-disclosure in Schedule FA (Sec 42/43)';
+      }
+    }
+
     // INITIALIZE ALL MODULES
+    runFastDSCalc();
     renderDueNextWidget();
     renderComplianceCalendar();
     filterTDSTable();
